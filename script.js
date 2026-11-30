@@ -1,4 +1,4 @@
-const MAX_SQUARES = 100
+const MAX_SQUARES = 100;
 const container = document.querySelector("#container");
 
 function randomColor() {
@@ -8,32 +8,37 @@ function randomColor() {
   return `rgb(${r}, ${g}, ${b})`;
 }
 
-function createGrid (size) {
+function createGrid(size) {
   for (let i = 0; i < size; i++) {
-    let row = document.createElement("div");
+    const row = document.createElement("div");
     row.classList.add("row");
     container.appendChild(row);
 
     for (let j = 0; j < size; j++) {
-      let square = document.createElement("div");
+      const square = document.createElement("div");
       square.classList.add("square");
       row.appendChild(square);
+      let hits = 0;
       square.addEventListener("mouseenter", () => {
         square.style.backgroundColor = randomColor();
+        hits = Math.min(hits + 1, 10);
+        square.style.opacity = hits / 10;
       });
     }
   }
 }
 
-createGrid(4);
+createGrid(16);
 
-button = document.querySelector("button");
+const button = document.querySelector("button");
 button.addEventListener("click", () => {
-  size = +prompt(`Enter the number of squares per side (at most ${MAX_SQUARES}):`);
-  size = Math.min(MAX_SQUARES, size);
-  // Remove all the children except the button
-  if (container.firstElementChild) {
-    container.replaceChildren(container.firstElementChild);
+  const input = prompt(`Enter the number of squares per side (at most ${MAX_SQUARES}):`);
+  if (input === null) return;
+  const size = Number(input);
+  if (!Number.isInteger(size) || size < 1 || size > MAX_SQUARES) {
+    alert(`Please enter a whole number from 1 to ${MAX_SQUARES}.`);
+    return;
   }
+  container.replaceChildren();
   createGrid(size);
 });
